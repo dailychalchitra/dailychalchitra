@@ -14,7 +14,7 @@ tags:
 author: "Cristina Serghiescu"
 image: "/assets/img/cristina-serghiescu-01.webp"
 description: "মিথ্যার পোড়া মাঠে নীরব শেকলে বাঁধা মানুষের আত্ম-উপলব্ধি।"
-excerpt: "Încătușați cu lanțuri surde — মিথ্যায় পোড়া মাঠ, অন্ধ শেকল আর নীরব বিবেকের ভেতর দিয়ে মানুষের অসহায়তা আর আত্ম-জিজ্ঞাসার কথা বলা Cristina Serghiescu-এর রোমানিয়ান কবিতা।"
+excerpt: "Încătușați cu lanțuri surde - মিথ্যায় পোড়া মাঠ, অন্ধ শেকল আর নীরব বিবেকের ভেতর দিয়ে মানুষের অসহায়তা আর আত্ম-জিজ্ঞাসার কথা বলা Cristina Serghiescu-এর রোমানিয়ান কবিতা।"
 permalink: /kobita/incatusati/
 redirect_from:
     - /2026/12/01/incatusati/
