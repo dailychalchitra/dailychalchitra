@@ -16,6 +16,7 @@ author: "শামীম নিমু"
 image: "/assets/img/shamim-nimu-1.webp"
 permalink: "/chithi/2026/08/13/shesh-chithi/"
 redirect_from:
+    - "/চিঠি/2026/08/13/shes-chitthi/"
     - "/চিঠি/2026/08/13/shesh-chithi/"
 ---
 

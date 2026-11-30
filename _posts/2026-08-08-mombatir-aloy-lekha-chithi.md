@@ -16,6 +16,7 @@ author: "শামীম নিমু"
 image: "/assets/img/mombatir-aloy-lekha-chithi-1.webp"
 permalink: "/probondho-o-nibondho/2026/08/09/mombatir-aloy-lekha-chithi/"
 redirect_from:
+    - "/প্রবন্ধ ও নিবন্ধ/2026/08/09/mombatir-aloy-lekha-chitthi/"
     - "/প্রবন্ধ ও নিবন্ধ/2026/08/09/mombatir-aloy-lekha-chithi/"
 ---
 

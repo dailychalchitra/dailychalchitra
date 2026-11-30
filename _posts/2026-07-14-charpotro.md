@@ -16,6 +16,7 @@ author: "সুকান্ত ভট্টাচার্য"
 image: "/assets/img/kobi-sukanta-bhattacharya.webp"
 permalink: "/kobita/2026/07/14/charpotro/"
 redirect_from:
+    - "/কবিতা/2026/07/14/sukanta-bhattacharya/"
     - "/কবিতা/2026/07/14/charpotro/"
 ---
 
