@@ -19,6 +19,7 @@ description: "লাইটহাউস স্কুল অ্যান্ড ক
 excerpt: "লাইটহাউস স্কুল অ্যান্ড কলেজে নিয়োগ।"
 permalink: "/chakrir-biggopti/2026/09/16/lighthouse-school-and-college/"
 redirect_from:
+    - "/চাকরির বিজ্ঞপ্তি/2026/09/16/lighthouse-school-and-college/"
     - "/chakrir-biggopti/2026/09/16/lighthouse-school/"
     - "/search/label/চাকরির-বিজ্ঞপ্তি"
 ---

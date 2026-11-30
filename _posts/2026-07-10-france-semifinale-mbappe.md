@@ -16,6 +16,7 @@ description: "ফিফা বিশ্বকাপ: ফ্রান্সের
 excerpt: "ফিফা বিশ্বকাপে ফ্রান্সের জয়ে সেমিফাইনালে, গোল্ডেন বুটের দৌড়ে মেসির পাশে এমবাপে।"
 permalink: "/football/2026/07/10/france-semifinale-mbappe/"
 redirect_from:
+    - "/খেলাধুলা/2026/07/10/morocco-vs-france/"
     - /football/2026/07/10/france-mbappe/
 ---
 

@@ -16,6 +16,7 @@ description: "স্পোর্টস ডেস্ক এর লেখা খ�
 excerpt: "স্পোর্টস ডেস্ক এর লেখা খেলাধুলা - গলফ জিতে প্রতিদ্বন্দ্বীদের খোঁচা ট্রাম্পের, বললেন ‘এটাই ট্যালেন্ট’।"
 permalink: "/kheladhula/2026/08/22/golf-jite-khoncha-trumper-etai-talent/"
 redirect_from:
+    - "/খেলাধুলা/2026/08/22/golf/"
     - "/খেলাধুলা/2026/08/22/golf-jite-khoncha-trumper-etai-talent/"
 ---
 

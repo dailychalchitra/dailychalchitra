@@ -16,6 +16,7 @@ description: "স্পোর্টস ডেস্ক এর লেখা খ�
 excerpt: "স্পোর্টস ডেস্ক এর লেখা খেলাধুলা - রেনির অল ব্ল্যাকস কি পারবে স্প্রিংবকদের আধিপত্য থামাতে?"
 permalink: "/kheladhula/2026/08/22/all-blacks-vs-springboks/"
 redirect_from:
+    - "/খেলাধুলা/2026/08/22/rugby-2/"
     - "/খেলাধুলা/2026/08/22/all-blacks-vs-springboks/"
 ---
 
