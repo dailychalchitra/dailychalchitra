@@ -16,6 +16,7 @@ description: "বিশ্বকাপের শেষ পুল ম্যাচ
 excerpt: "বিশ্বকাপের শেষ পুল ম্যাচে আর্জেন্টিনার কাছে ২-০ গোলে হারলেও দৃঢ়তা দেখাল স্কটল্যান্ড। পুল পর্বের শেষ ম্যাচে শক্তিশালী আর্জেন্টিনার বিপক্ষে লড়াকু পারফরম্যান্স করেছে স্কটিশরা।"
 permalink: "/hockey/2026/08/23/scotland-vs-argentina-hockey-world-cup/"
 redirect_from:
+    - "/খেলাধুলা/2026/08/23/hockey-2/"
     - "/hockey/2026/08/23/scotland-vs-argentina-hockey-world-cup/"
     - "/হকি/2026/08/23/scotland-vs-argentina-hockey-world-cup/"
     - "/search/label/খেলাধুলা"

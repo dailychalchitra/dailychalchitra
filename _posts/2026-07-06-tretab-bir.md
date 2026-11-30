@@ -17,6 +17,7 @@ description: "শরৎচন্দ্র চট্টোপাধ্যায�
 excerpt: "শরৎচন্দ্র চট্টোপাধ্যায়ের লেখা ছড়া কবিতা 'ত্রেতাব বীর'।"
 permalink: "/chora-kobita/2026/07/06/tretab-bir/"
 redirect_from:
+    - "/সাহিত্য বিভাগ/2026/07/06/tretab-bir/"
     - "/ছড়া কবিতা/2026/07/06/tretab-bir/"
 ---
 

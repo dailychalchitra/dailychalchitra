@@ -19,6 +19,7 @@ description: "ইরানে ফের হামলার হুমকি ট�
 excerpt: "ইরানে ফের হামলার হুমকি ট্রাম্পের, তেহরানের পাল্টা হুঁশিয়ারি।"
 permalink: "/antorjatik/2026/07/09/trump-iran-humki/"
 redirect_from:
+    - "/আন্তর্জাতিক সংবাদ/2026/07/09/trump-iran-strike/"
     - "/antorjatik/2026/07/09/iran-trump-hushiyari/"
     - "/search/label/আন্তর্জাতিক"
 ---

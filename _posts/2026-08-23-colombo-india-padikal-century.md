@@ -16,6 +16,7 @@ description: "স্পোর্টস ডেস্ক এর লেখা খ�
 excerpt: "স্পোর্টস ডেস্ক এর লেখা খেলাধুলা - কলম্বোতে প্রথম দিনে ভারতের দাপট, আবারও সেঞ্চুরি করলেন পাড়িক্কাল।"
 permalink: "/kheladhula/2026/08/23/colombo-india-padikal-century/"
 redirect_from:
+    - "/খেলাধুলা/2026/08/23/cricket-2/"
     - "/খেলাধুলা/2026/08/23/colombo-india-padikal-century/"
 ---
 
