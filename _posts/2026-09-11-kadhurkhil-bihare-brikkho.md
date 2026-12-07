@@ -21,6 +21,7 @@ description: "পরিবেশ রক্ষা, সবুজায়ন ও জ�
 excerpt: "পরিবেশ রক্ষা, সবুজায়ন ও জনসচেতনতা বৃদ্ধির লক্ষ্যে চট্টগ্রামের বোয়ালখালী উপজেলার কধুরখীল মারজিন বিহারে বৃক্ষরোপণ কর্মসূচি অনুষ্ঠিত হয়েছে।"
 permalink: "/desher-songbad/2026/09/11/kadhurkhil-bihare-brikkho/"
 redirect_from:
+    - "/সংবাদ/চট্টগ্রাম/2026/09/11/brikkho-ropon/"
     - /songbad/2026/09/11/brikkho-ropon/
     - /songbad/2026/09/11/kadhurkhil-bihare-brikkho/
 ---
