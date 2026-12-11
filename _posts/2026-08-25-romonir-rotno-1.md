@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "রমণীর রত্ন- ১/১ - [এক]"
+title: "রমণীর রত্ন- [পর্ব: ০১/০১]"
 date: 2026-08-25 00:18:00 +0400
 categories:
     - samajik-uponyas
