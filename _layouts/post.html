@@ -475,23 +475,48 @@ layout: default
         <span style="font-size:13px;color:#888;font-weight:400;">({{ other_posts.size }} টি)</span>
       </h3>
     </div>
-        {% if other_posts.size > 0 %}
-    <div class="dc-author-posts-grid">
-      {% assign grouped = other_posts | group_by_exp: "p", "p.category_bn.first | default: p.category_bn | default: p.categories.first" %}
-      {% for group in grouped %}
-      <div class="dc-author-cat-group" style="margin-bottom:18px;">
-        <h4 style="font-size:16px;color:#C00000;margin:0 0 8px;">{{ group.name }} &gt;</h4>
-        {% for post in group.items %}
-        <div class="dc-author-post-item">
-          <span class="dc-author-post-dot">●</span>
-          <div class="dc-author-post-info">
-            <a href="{{ post.url | relative_url }}" class="dc-author-post-title">{{ post.title }}</a>
-            <span class="dc-author-post-date"><i class="far fa-clock"></i> {{ post.date | date: "%d %B, %Y" }}</span>
-          </div>
-        </div>
-        {% endfor %}
-      </div>
+            {% if other_posts.size > 0 %}
+    {% assign dc_cat_list = "" | split: "" %}
+    {% for post in other_posts %}
+      {% assign pc = post.category_bn.first | default: post.category_bn | default: post.categories.first %}
+      {% if dc_cat_list contains pc %}
+      {% else %}
+        {% assign dc_cat_list = dc_cat_list | push: pc %}
+      {% endif %}
+    {% endfor %}
+    <div class="dc-author-cat-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;">
+    {% for cat in dc_cat_list %}
+      {% assign cat_posts = "" | split: "" %}
+      {% for post in other_posts %}
+        {% assign pc2 = post.category_bn.first | default: post.category_bn | default: post.categories.first %}
+        {% if pc2 == cat %}
+          {% assign cat_posts = cat_posts | push: post %}
+        {% endif %}
       {% endfor %}
+      <div class="dc-author-cat-box">
+        <span style="display:inline-block;background:#C00000;color:#fff;padding:4px 12px;border-radius:4px;font-size:14px;font-weight:600;margin-bottom:8px;">{{ cat }} &gt;</span>
+        <ul style="list-style:none;margin:0;padding:0;">
+        {% for post in cat_posts limit:5 %}
+          <li style="padding:6px 0;border-bottom:1px solid #eee;">
+            <a href="{{ post.url | relative_url }}" style="color:#222;text-decoration:none;font-size:14px;">{{ post.title }}</a>
+            <div style="font-size:12px;color:#999;">{{ post.date | date: "%d %B, %Y" }}</div>
+          </li>
+        {% endfor %}
+        </ul>
+        {% if cat_posts.size > 5 %}
+        <div class="dc-author-cat-scroll" style="max-height:220px;overflow-y:auto;border-top:1px dashed #eee;margin-top:6px;">
+          <ul style="list-style:none;margin:0;padding:0;">
+          {% for post in cat_posts offset:5 %}
+            <li style="padding:6px 0;border-bottom:1px solid #eee;">
+              <a href="{{ post.url | relative_url }}" style="color:#222;text-decoration:none;font-size:14px;">{{ post.title }}</a>
+              <div style="font-size:12px;color:#999;">{{ post.date | date: "%d %B, %Y" }}</div>
+            </li>
+          {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+    {% endfor %}
     </div>
     {% else %}
     <p style="font-size:14px;color:#999;margin:0;">এই লেখকের আর কোনো লেখা নেই।</p>
