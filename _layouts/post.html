@@ -475,18 +475,21 @@ layout: default
         <span style="font-size:13px;color:#888;font-weight:400;">({{ other_posts.size }} টি)</span>
       </h3>
     </div>
-    {% if other_posts.size > 0 %}
+        {% if other_posts.size > 0 %}
     <div class="dc-author-posts-grid">
-      {% for post in other_posts %}
-      <div class="dc-author-post-item">
-        <span class="dc-author-post-dot">●</span>
-        <div class="dc-author-post-info">
-          {% if post.categories %}
-          <span class="dc-author-post-cat">{{ post.category_bn.first | default: post.category_bn | default: post.categories.first }}</span>
-          {% endif %}
-          <a href="{{ post.url | relative_url }}" class="dc-author-post-title">{{ post.title }}</a>
-          <span class="dc-author-post-date"><i class="far fa-clock"></i> {{ post.date | date: "%d %B, %Y" }}</span>
+      {% assign grouped = other_posts | group_by_exp: "p", "p.category_bn.first | default: p.category_bn | default: p.categories.first" %}
+      {% for group in grouped %}
+      <div class="dc-author-cat-group" style="margin-bottom:18px;">
+        <h4 style="font-size:16px;color:#C00000;margin:0 0 8px;">{{ group.name }} &gt;</h4>
+        {% for post in group.items %}
+        <div class="dc-author-post-item">
+          <span class="dc-author-post-dot">●</span>
+          <div class="dc-author-post-info">
+            <a href="{{ post.url | relative_url }}" class="dc-author-post-title">{{ post.title }}</a>
+            <span class="dc-author-post-date"><i class="far fa-clock"></i> {{ post.date | date: "%d %B, %Y" }}</span>
+          </div>
         </div>
+        {% endfor %}
       </div>
       {% endfor %}
     </div>
