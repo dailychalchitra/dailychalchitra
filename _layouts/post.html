@@ -505,7 +505,7 @@ layout: default
         {% if cat_posts.size > 5 %}
         <details class="dc-author-cat-more" style="margin-top:4px;">
           <summary style="cursor:pointer;list-style:none;text-align:center;color:#fff;background:#1f3a5f;font-size:10px;font-weight:600;padding:3px 10px;border-radius:12px;margin:6px auto 0;display:table;">আরও দেখুন</summary>
-          <ul style="list-style:none;margin:0;padding:0;max-height:220px;overflow-y:auto;border-top:1px dashed #eee;">
+          <ul style="list-style:none;margin:0;padding:0;max-height:220px;overflow-y:auto;overscroll-behavior:auto;touch-action:pan-y;border-top:1px dashed #eee;">
           {% for post in cat_posts offset:5 %}
             <li style="padding:8px 0;border-bottom:1px solid #eee;">
               <a href="{{ post.url | relative_url }}" style="color:#222;text-decoration:none;font-size:15px;font-weight:700;line-height:1.35;display:block;">{{ post.title }}</a>
