@@ -1,0 +1,64 @@
+---
+layout: default
+title: লেখক লগইন
+permalink: /author-login/
+sitemap: false
+robots: noindex, nofollow
+---
+
+<div style="max-width:560px;margin:40px auto;padding:24px;background:#fff;border:1px solid #eee;border-radius:10px;text-align:center;">
+  <h2 style="color:#C00000;margin:0 0 12px;">লেখক হিসেবে যোগ দিন</h2>
+  <p id="al-status" style="color:#555;font-size:15px;">আপনার জিমেইল দিয়ে সাইন ইন করুন।</p>
+  <button id="al-login" style="background:#C00000;color:#fff;border:none;padding:12px 22px;border-radius:8px;font-size:16px;cursor:pointer;margin-top:10px;">Google দিয়ে সাইন ইন</button>
+  <div id="al-info" style="margin-top:18px;text-align:left;font-size:14px;color:#333;"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, get, set, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyAiIKd1wdKTNAp0w1qTZlIM0FeSGg0t0b4",
+  authDomain: "daily-chalchitra-60994.firebaseapp.com",
+  databaseURL: "https://daily-chalchitra-60994-default-rtdb.firebaseio.com",
+  projectId: "daily-chalchitra-60994",
+  storageBucket: "daily-chalchitra-60994.firebasestorage.app",
+  messagingSenderId: "792541060086",
+  appId: "1:792541060086:web:078fe75f16940c5d0005d7"
+}, "author-app");
+
+const auth = getAuth(app);
+const db = getDatabase(app);
+const statusEl = document.getElementById("al-status");
+const infoEl = document.getElementById("al-info");
+
+document.getElementById("al-login").onclick = async () => {
+  try {
+    await signInWithPopup(auth, new GoogleAuthProvider());
+  } catch (e) {
+    statusEl.textContent = "লগইন ব্যর্থ: " + e.message;
+  }
+};
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) return;
+  if (!user.emailVerified) {
+    statusEl.textContent = "আপনার ইমেইল যাচাই করা নেই। অন্য জিমেইল দিয়ে চেষ্টা করুন।";
+    await signOut(auth);
+    return;
+  }
+  const r = ref(db, "authors/" + user.uid);
+  const snap = await get(r);
+  if (!snap.exists()) {
+    await set(r, { name: user.displayName || "", email: user.email, status: "active", created: Date.now() });
+  }
+  const data = (await get(r)).val();
+  if (data.status !== "active") {
+    statusEl.textContent = "আপনার অ্যাকাউন্ট সক্রিয় নেই।";
+    return;
+  }
+  statusEl.textContent = "স্বাগতম, " + (data.name || user.email) + "। আপনি লিখতে পারবেন।";
+  infoEl.innerHTML = "<p>লেখা লেখার ফর্ম পরের ধাপে যোগ হবে।</p>";
+});
+</script>
