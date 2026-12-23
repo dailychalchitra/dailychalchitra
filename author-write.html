@@ -1,0 +1,103 @@
+---
+layout: default
+title: লেখা লিখুন
+permalink: /author-write/
+sitemap: false
+robots: noindex, nofollow
+---
+
+<div style="max-width:720px;margin:30px auto;padding:20px;background:#fff;border:1px solid #eee;border-radius:10px;">
+  <h2 style="color:#C00000;margin:0 0 6px;">নতুন লেখা</h2>
+  <p id="aw-status" style="color:#555;font-size:14px;">লগইন করা হচ্ছে...</p>
+
+  <div id="aw-form" style="display:none;">
+    <label style="display:block;margin-top:12px;font-weight:600;">শিরোনাম</label>
+    <input id="aw-title" type="text" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
+
+    <label style="display:block;margin-top:12px;font-weight:600;">বিভাগ</label>
+    <input id="aw-cat" type="text" list="aw-cats" placeholder="বিভাগ লিখুন বা বেছে নিন" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
+    <datalist id="aw-cats">
+      <option value="কবিতা"><option value="গদ্য কবিতা"><option value="গল্প"><option value="উপন্যাস">
+      <option value="প্রবন্ধ ও নিবন্ধ"><option value="ছোট গল্প"><option value="সংবাদ"><option value="অন্যান্য">
+    </datalist>
+
+    <label style="display:block;margin-top:12px;font-weight:600;">প্রচ্ছদ ছবির URL (ঐচ্ছিক)</label>
+    <input id="aw-image" type="text" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
+
+    <label style="display:block;margin-top:12px;font-weight:600;">লেখা</label>
+    <textarea id="aw-body" rows="18" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;font-size:16px;"></textarea>
+
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+      <button id="aw-save" style="background:#C00000;color:#fff;border:none;padding:12px 22px;border-radius:8px;font-size:15px;cursor:pointer;">খসড়া সংরক্ষণ</button>
+      <span id="aw-msg" style="align-self:center;font-size:14px;color:#333;"></span>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, get, push, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyAiIKd1wdKTNAp0w1qTZlIM0FeSGg0t0b4",
+  authDomain: "daily-chalchitra-60994.firebaseapp.com",
+  databaseURL: "https://daily-chalchitra-60994-default-rtdb.firebaseio.com",
+  projectId: "daily-chalchitra-60994",
+  storageBucket: "daily-chalchitra-60994.firebasestorage.app",
+  messagingSenderId: "792541060086",
+  appId: "1:792541060086:web:078fe75f16940c5d0005d7"
+}, "author-app-write");
+
+const auth = getAuth(app);
+const db = getDatabase(app);
+const statusEl = document.getElementById("aw-status");
+const formEl = document.getElementById("aw-form");
+const msgEl = document.getElementById("aw-msg");
+let currentUser = null;
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user || !user.emailVerified) {
+    statusEl.innerHTML = 'লেখা লিখতে <a href="/author-login/">প্রথমে সাইন ইন করুন</a>।';
+    formEl.style.display = "none";
+    return;
+  }
+  const snap = await get(ref(db, "authors/" + user.uid));
+  const profile = snap.val();
+  if (!profile || profile.status !== "active") {
+    statusEl.textContent = "আপনার লেখক অ্যাকাউন্ট সক্রিয় নেই।";
+    return;
+  }
+  currentUser = user;
+  statusEl.textContent = "স্বাগতম, " + (profile.name || user.email) + "।";
+  formEl.style.display = "block";
+});
+
+document.getElementById("aw-save").onclick = async () => {
+  if (!currentUser) return;
+  const title = document.getElementById("aw-title").value.trim();
+  const body = document.getElementById("aw-body").value.trim();
+  if (!title || !body) {
+    msgEl.textContent = "শিরোনাম ও লেখা দুটোই লিখুন।";
+    return;
+  }
+  try {
+    const draftRef = push(ref(db, "drafts"));
+    await set(draftRef, {
+      uid: currentUser.uid,
+      author: currentUser.displayName || currentUser.email,
+      title: title,
+      category: document.getElementById("aw-cat").value.trim(),
+      image: document.getElementById("aw-image").value.trim(),
+      body: body,
+      status: "draft",
+      updated: Date.now()
+    });
+    msgEl.textContent = "খসড়া সংরক্ষিত হয়েছে।";
+    document.getElementById("aw-title").value = "";
+    document.getElementById("aw-body").value = "";
+  } catch (e) {
+    msgEl.textContent = "ত্রুটি: " + e.message;
+  }
+};
+</script>
