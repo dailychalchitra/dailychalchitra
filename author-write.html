@@ -29,6 +29,7 @@ robots: noindex, nofollow
 
     <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
       <button id="aw-save" style="background:#C00000;color:#fff;border:none;padding:12px 22px;border-radius:8px;font-size:15px;cursor:pointer;">খসড়া সংরক্ষণ</button>
+      <button id="aw-publish" style="background:#1f7a3a;color:#fff;border:none;padding:12px 22px;border-radius:8px;font-size:15px;cursor:pointer;">প্রকাশ করুন</button>
       <span id="aw-msg" style="align-self:center;font-size:14px;color:#333;"></span>
     </div>
   </div>
@@ -38,6 +39,7 @@ robots: noindex, nofollow
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getDatabase, ref, get, push, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyAiIKd1wdKTNAp0w1qTZlIM0FeSGg0t0b4",
@@ -51,6 +53,8 @@ const app = initializeApp({
 
 const auth = getAuth(app);
 const db = getDatabase(app);
+const fns = getFunctions(app);
+const publishDraft = httpsCallable(fns, "publishDraft");
 const statusEl = document.getElementById("aw-status");
 const formEl = document.getElementById("aw-form");
 const msgEl = document.getElementById("aw-msg");
@@ -73,27 +77,60 @@ onAuthStateChanged(auth, async (user) => {
   formEl.style.display = "block";
 });
 
+function readForm() {
+  return {
+    title: document.getElementById("aw-title").value.trim(),
+    body: document.getElementById("aw-body").value.trim(),
+    category: document.getElementById("aw-cat").value.trim(),
+    image: document.getElementById("aw-image").value.trim()
+  };
+}
+
+async function saveDraft(f) {
+  const draftRef = push(ref(db, "drafts"));
+  await set(draftRef, {
+    uid: currentUser.uid,
+    author: currentUser.displayName || currentUser.email,
+    title: f.title,
+    category: f.category,
+    image: f.image,
+    body: f.body,
+    status: "draft",
+    updated: Date.now()
+  });
+  return draftRef.key;
+}
+
 document.getElementById("aw-save").onclick = async () => {
   if (!currentUser) return;
-  const title = document.getElementById("aw-title").value.trim();
-  const body = document.getElementById("aw-body").value.trim();
-  if (!title || !body) {
+  const f = readForm();
+  if (!f.title || !f.body) {
     msgEl.textContent = "শিরোনাম ও লেখা দুটোই লিখুন।";
     return;
   }
   try {
-    const draftRef = push(ref(db, "drafts"));
-    await set(draftRef, {
-      uid: currentUser.uid,
-      author: currentUser.displayName || currentUser.email,
-      title: title,
-      category: document.getElementById("aw-cat").value.trim(),
-      image: document.getElementById("aw-image").value.trim(),
-      body: body,
-      status: "draft",
-      updated: Date.now()
-    });
+    await saveDraft(f);
     msgEl.textContent = "খসড়া সংরক্ষিত হয়েছে।";
+    document.getElementById("aw-title").value = "";
+    document.getElementById("aw-body").value = "";
+  } catch (e) {
+    msgEl.textContent = "ত্রুটি: " + e.message;
+  }
+};
+
+document.getElementById("aw-publish").onclick = async () => {
+  if (!currentUser) return;
+  const f = readForm();
+  if (!f.title || !f.body) {
+    msgEl.textContent = "শিরোনাম ও লেখা দুটোই লিখুন।";
+    return;
+  }
+  if (!confirm("লেখাটি এখনই সাইটে প্রকাশ হবে। নিশ্চিত?")) return;
+  msgEl.textContent = "প্রকাশ হচ্ছে...";
+  try {
+    const id = await saveDraft(f);
+    const res = await publishDraft({ draftId: id });
+    msgEl.innerHTML = 'প্রকাশিত হয়েছে: <a href="' + res.data.url + '" target="_blank">লেখাটি দেখুন</a>';
     document.getElementById("aw-title").value = "";
     document.getElementById("aw-body").value = "";
   } catch (e) {
