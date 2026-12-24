@@ -84,8 +84,7 @@ const msgEl = document.getElementById("aw-msg");
 let currentUser = null;
 let coverUrl = "";
 
-const MAX_BYTES = 5 * 1024 * 1024;
-const MIN_BYTES = 20 * 1024;
+const MAX_BYTES = 20 * 1024;
 const W = 1200, H = 675;
 
 function showErr(text) {
@@ -161,14 +160,7 @@ document.getElementById("aw-file").onchange = async (e) => {
   }
   if (file.size > MAX_BYTES) {
     e.target.value = "";
-    return showErr("ছবির আকার খুব বড় (" + (file.size / 1048576).toFixed(1) + "MB)। সর্বোচ্চ ৫MB হতে হবে।");
-  }
-    if (file.size < MIN_BYTES) {
-    e.target.value = "";
-    coverUrl = "";
-    document.getElementById("aw-preview").style.display = "none";
-    msgEl.textContent = "";
-    return;
+    return showErr("ছবির আকার খুব বড় (" + (file.size / 1024).toFixed(1) + "KB)। সর্বোচ্চ ২০KB হতে হবে।");
   }
 
   const img = new Image();
