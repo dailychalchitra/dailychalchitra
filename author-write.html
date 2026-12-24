@@ -48,6 +48,9 @@ robots: noindex, nofollow
     <label style="display:block;margin-top:12px;font-weight:600;">লেখা</label>
     <textarea id="aw-body" rows="18" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;font-size:16px;"></textarea>
 
+    <label style="display:block;margin-top:12px;font-weight:600;">রচনাকাল (ঐচ্ছিক, যেমন: ২৪-১২-২০২৬ইং)</label>
+    <input id="aw-composed" type="text" placeholder="তারিখ হাতে লিখুন" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;color:#888;font-style:italic;font-size:14px;">
+
     <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
       <button id="aw-save" style="background:#C00000;color:#fff;border:none;padding:12px 22px;border-radius:8px;font-size:15px;cursor:pointer;">খসড়া সংরক্ষণ</button>
       <button id="aw-publish" style="background:#1f7a3a;color:#fff;border:none;padding:12px 22px;border-radius:8px;font-size:15px;cursor:pointer;">প্রকাশ করুন</button>
@@ -130,6 +133,7 @@ function readForm() {
     title: document.getElementById("aw-title").value.trim(),
     body: document.getElementById("aw-body").value.trim(),
     category: document.getElementById("aw-cat").value.trim(),
+    composed: document.getElementById("aw-composed").value.trim(),
     image: coverUrl
   };
 }
@@ -143,6 +147,7 @@ async function saveDraft(f) {
     category: f.category,
     image: f.image,
     body: f.body,
+    composed: f.composed || "",
     status: "draft",
     updated: Date.now()
   });
@@ -219,6 +224,7 @@ document.getElementById("aw-publish").onclick = async () => {
     msgEl.innerHTML = 'প্রকাশিত হয়েছে: <a href="' + res.data.url + '" target="_blank">লেখাটি দেখুন</a>';
     document.getElementById("aw-title").value = "";
     document.getElementById("aw-body").value = "";
+    document.getElementById("aw-composed").value = "";
     document.getElementById("aw-preview").style.display = "none";
     coverUrl = "";
   } catch (e) {
