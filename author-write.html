@@ -40,6 +40,21 @@ robots: noindex, nofollow
       <option value="জীবনযাপন"><option value="বাণিজ্য"><option value="অন্যান্য">
     </datalist>
 
+    <label style="display:block;margin-top:12px;font-weight:600;">ইংরেজি URL (slug) - ঐচ্ছিক</label>
+    <input id="aw-slug" type="text" list="aw-slugs" placeholder="যেমন: bhoy-hoy (ছোট হরফ, - দিয়ে)" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
+    <datalist id="aw-slugs">
+      <option value="kobita"><option value="goddo-kobita"><option value="onu-kobita"><option value="chora-kobita">
+      <option value="choto-golpo"><option value="boro-golpo"><option value="poddo-kobita"><option value="kheladhula">
+      <option value="desher-songbad"><option value="bhalobashar-uponnash"><option value="antorjatik"><option value="football">
+      <option value="nibondho"><option value="kishore-uponnash"><option value="probondho-o-nibondho"><option value="oitihasik-uponyas">
+      <option value="kobita-abritti"><option value="gaan"><option value="chara-kobita"><option value="ukti">
+      <option value="rohoshyo-uponnash"><option value="probondho"><option value="onu-golpo"><option value="mahakabya">
+      <option value="chithi"><option value="biggan-projukti"><option value="sonnet-kobita"><option value="rohoshyo-golpo">
+      <option value="joruri-sangbad"><option value="hockey"><option value="chobi"><option value="binodon">
+      <option value="anu-kobita"><option value="valobasar-golpo"><option value="table-tennis"><option value="somalochona">
+      <option value="shok-songbad"><option value="shlok"><option value="samajik-uponyas">
+    </datalist>
+
     <label style="display:block;margin-top:12px;font-weight:600;">প্রচ্ছদ ছবি (1200x675px, সর্বোচ্চ 20KB, বাধ্যতামূলক)</label>
     <div id="aw-drop" onclick="document.getElementById('aw-file').click()" style="border:2px dashed #C00000;border-radius:8px;padding:20px;text-align:center;cursor:pointer;color:#555;">ক্লিক করে ছবি বেছে নিন</div>
     <input id="aw-file" type="file" accept="image/*" style="display:none;">
@@ -133,6 +148,7 @@ function readForm() {
     title: document.getElementById("aw-title").value.trim(),
     body: document.getElementById("aw-body").value.trim(),
     category: document.getElementById("aw-cat").value.trim(),
+    slug: document.getElementById("aw-slug").value.trim().toLowerCase(),
     composed: document.getElementById("aw-composed").value.trim(),
     image: coverUrl
   };
@@ -145,6 +161,7 @@ async function saveDraft(f) {
     author: f.author || currentUser.displayName || currentUser.email,
     title: f.title,
     category: f.category,
+    slug: f.slug || "",
     image: f.image,
     body: f.body,
     composed: f.composed || "",
@@ -225,6 +242,7 @@ document.getElementById("aw-publish").onclick = async () => {
     document.getElementById("aw-title").value = "";
     document.getElementById("aw-body").value = "";
     document.getElementById("aw-composed").value = "";
+    document.getElementById("aw-slug").value = "";
     document.getElementById("aw-preview").style.display = "none";
     coverUrl = "";
   } catch (e) {
