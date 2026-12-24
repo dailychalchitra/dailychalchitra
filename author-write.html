@@ -163,9 +163,12 @@ document.getElementById("aw-file").onchange = async (e) => {
     e.target.value = "";
     return showErr("ছবির আকার খুব বড় (" + (file.size / 1048576).toFixed(1) + "MB)। সর্বোচ্চ ৫MB হতে হবে।");
   }
-  if (file.size < MIN_BYTES) {
+    if (file.size < MIN_BYTES) {
     e.target.value = "";
-    return showErr("ছবির আকার খুব ছোট (" + (file.size / 1024).toFixed(1) + "KB)। কমপক্ষে ২০KB হতে হবে।");
+    coverUrl = "";
+    document.getElementById("aw-preview").style.display = "none";
+    msgEl.textContent = "";
+    return;
   }
 
   const img = new Image();
