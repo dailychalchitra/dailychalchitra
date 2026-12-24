@@ -11,6 +11,9 @@ robots: noindex, nofollow
   <p id="aw-status" style="color:#555;font-size:14px;">লগইন করা হচ্ছে...</p>
 
   <div id="aw-form" style="display:none;">
+    <label style="display:block;margin-top:12px;font-weight:600;">লেখকের নাম (বাংলায়)</label>
+    <input id="aw-author" type="text" placeholder="যেমন: শামীম নিমু" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
+
     <label style="display:block;margin-top:12px;font-weight:600;">শিরোনাম</label>
     <input id="aw-title" type="text" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
 
@@ -35,7 +38,7 @@ robots: noindex, nofollow
   <option value="সমালোচনা"><option value="বই পরিচিতি"><option value="রম্যরচনা"><option value="কৌতুক">
   <option value="উক্তি"><option value="প্রকৃতির দৃশ্য"><option value="পরিবেশ"><option value="প্রবাস">
   <option value="জীবনযাপন"><option value="বাণিজ্য"><option value="অন্যান্য">
-</datalist>
+    </datalist>
 
     <label style="display:block;margin-top:12px;font-weight:600;">প্রচ্ছদ ছবির URL (ঐচ্ছিক)</label>
     <input id="aw-image" type="text" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
@@ -95,6 +98,7 @@ onAuthStateChanged(auth, async (user) => {
 
 function readForm() {
   return {
+    author: document.getElementById("aw-author").value.trim(),
     title: document.getElementById("aw-title").value.trim(),
     body: document.getElementById("aw-body").value.trim(),
     category: document.getElementById("aw-cat").value.trim(),
@@ -106,7 +110,7 @@ async function saveDraft(f) {
   const draftRef = push(ref(db, "drafts"));
   await set(draftRef, {
     uid: currentUser.uid,
-    author: currentUser.displayName || currentUser.email,
+    author: f.author || currentUser.displayName || currentUser.email,
     title: f.title,
     category: f.category,
     image: f.image,
