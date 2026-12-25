@@ -11,12 +11,16 @@ robots: noindex, nofollow
   <p id="al-status" style="color:#555;font-size:15px;">আপনার জিমেইল দিয়ে সাইন ইন করুন।</p>
   <button id="al-login" style="background:#C00000;color:#fff;border:none;padding:12px 22px;border-radius:8px;font-size:16px;cursor:pointer;margin-top:10px;">Google দিয়ে সাইন ইন</button>
   <div id="al-info" style="margin-top:18px;text-align:left;font-size:14px;color:#333;"></div>
+  <div id="al-nav" style="display:none;margin-top:16px;gap:10px;justify-content:center;flex-wrap:wrap;">
+    <a href="/author-profile/" style="background:#1f7a3a;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600;">লেখক প্রোফাইল</a>
+    <a href="/author-write/" style="background:#C00000;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600;">লেখা লিখুন</a>
+  </div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getDatabase, ref, get, set, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getDatabase, ref, get, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyAiIKd1wdKTNAp0w1qTZlIM0FeSGg0t0b4",
@@ -32,6 +36,7 @@ const auth = getAuth(app);
 const db = getDatabase(app);
 const statusEl = document.getElementById("al-status");
 const infoEl = document.getElementById("al-info");
+const navEl = document.getElementById("al-nav");
 
 document.getElementById("al-login").onclick = async () => {
   try {
@@ -59,6 +64,7 @@ onAuthStateChanged(auth, async (user) => {
     return;
   }
   statusEl.textContent = "স্বাগতম, " + (data.name || user.email) + "। আপনি লিখতে পারবেন।";
-  infoEl.innerHTML = "<p>লেখা লেখার ফর্ম পরের ধাপে যোগ হবে।</p>";
+  infoEl.innerHTML = "";
+  navEl.style.display = "flex";
 });
 </script>
