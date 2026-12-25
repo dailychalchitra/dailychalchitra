@@ -7,6 +7,7 @@ robots: noindex, nofollow
 ---
 
 <div style="max-width:720px;margin:30px auto;padding:20px;background:#fff;border:1px solid #eee;border-radius:10px;">
+  <a href="/author-login/" style="display:inline-block;margin-bottom:10px;color:#C00000;text-decoration:none;font-weight:600;">← লেখকের পাতায় ফিরুন</a>
   <h2 style="color:#C00000;margin:0 0 6px;">আমার লেখক প্রোফাইল</h2>
   <p id="ap-status" style="color:#555;font-size:14px;">লগইন করা হচ্ছে...</p>
 
@@ -126,7 +127,8 @@ document.getElementById("ap-save").onclick = async () => {
       photo: photoUrl,
       updated: Date.now()
     });
-    show("প্রোফাইল সংরক্ষিত হয়েছে।", true);
+    show("প্রোফাইল সংরক্ষিত হয়েছে। লেখকের পাতায় যাচ্ছি...", true);
+    setTimeout(() => { window.location.href = "/author-login/"; }, 2000);
   } catch (e) {
     show("ত্রুটি: " + e.message, false);
   }
