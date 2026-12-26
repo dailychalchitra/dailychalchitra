@@ -1,15 +1,21 @@
 ---
 layout: default
-title: আমার লেখা
+title: আমার লেখাসমূহ
 permalink: /author-dashboard/
 sitemap: false
 robots: noindex, nofollow
 ---
 
 <div style="max-width:720px;margin:30px auto;padding:20px;background:#fff;border:1px solid #eee;border-radius:10px;">
-  <a href="/author-login/" style="display:inline-block;margin-bottom:10px;color:#C00000;text-decoration:none;font-weight:600;">← লেখকের পাতায় ফিরুন</a>
-  <h2 style="color:#C00000;margin:0 0 6px;">আমার লেখাগুলো</h2>
-  <p id="ad-status" style="color:#555;font-size:14px;">লোড হচ্ছে...</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:6px;">
+    <h2 style="color:#C00000;margin:0;">আমার লেখাসমূহ</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="/author-write/" style="background:#C00000;color:#fff;padding:9px 14px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;">নতুন লেখা</a>
+      <a href="/author-profile/" style="background:#555;color:#fff;padding:9px 14px;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;">প্রোফাইল</a>
+    </div>
+  </div>
+  <p style="margin:4px 0 0;"><a href="/author-login/" style="color:#888;font-size:13px;text-decoration:none;">← লেখকের পাতায় ফিরুন</a></p>
+  <p id="ad-status" style="color:#555;font-size:14px;margin-top:18px;">লোড হচ্ছে...</p>
   <div id="ad-list"></div>
 </div>
 
@@ -33,30 +39,56 @@ const listMyPosts = httpsCallable(getFunctions(app), "listMyPosts");
 const st = document.getElementById("ad-status");
 const list = document.getElementById("ad-list");
 
+function dateText(ms) {
+  if (!ms) return "";
+  return new Date(ms).toLocaleDateString("bn-BD", { timeZone: "Asia/Muscat", year: "numeric", month: "long", day: "numeric" });
+}
+
 onAuthStateChanged(auth, async (user) => {
   if (!user || !user.emailVerified) {
-    st.innerHTML = 'প্রথমে <a href="/author-login/">সাইন ইন করুন</a>।';
+    st.innerHTML = 'লেখা দেখতে প্রথমে <a href="/author-login/">সাইন ইন করুন</a>।';
     return;
   }
   try {
     const res = await listMyPosts({});
-    const posts = res.data.posts;
-    if (!posts.length) { st.textContent = "আপনার কোনো লেখা নেই।"; return; }
+    const posts = res.data.posts || [];
+    if (!posts.length) {
+      st.textContent = "আপনার এখনো কোনো লেখা প্রকাশিত হয়নি।";
+      return;
+    }
     st.textContent = "";
     posts.forEach((p) => {
       const row = document.createElement("div");
-      row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eee;";
-      const t = document.createElement("span");
+      row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #eee;";
+
+      const info = document.createElement("div");
+      info.style.cssText = "min-width:0;";
+      const t = document.createElement("div");
       t.textContent = p.title;
-      const a = document.createElement("a");
-      a.href = "/author-edit/?id=" + encodeURIComponent(p.id);
-      a.textContent = "সম্পাদনা";
-      a.style.cssText = "background:#1f7a3a;color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none;white-space:nowrap;";
-      row.append(t, a);
+      t.style.cssText = "font-weight:600;color:#111;word-break:break-word;";
+      const d = document.createElement("div");
+      d.textContent = dateText(p.at);
+      d.style.cssText = "color:#888;font-size:13px;margin-top:3px;";
+      info.append(t, d);
+
+      const actions = document.createElement("div");
+      actions.style.cssText = "display:flex;gap:6px;flex-shrink:0;";
+      const view = document.createElement("a");
+      view.href = p.permalink;
+      view.target = "_blank";
+      view.textContent = "দেখুন";
+      view.style.cssText = "background:#eee;color:#333;padding:7px 12px;border-radius:6px;text-decoration:none;font-size:14px;";
+      const edit = document.createElement("a");
+      edit.href = "/author-edit/?id=" + encodeURIComponent(p.id);
+      edit.textContent = "সম্পাদনা";
+      edit.style.cssText = "background:#1f7a3a;color:#fff;padding:7px 12px;border-radius:6px;text-decoration:none;font-size:14px;";
+      actions.append(view, edit);
+
+      row.append(info, actions);
       list.append(row);
     });
   } catch (e) {
-    st.textContent = "ত্রুটি: " + e.message;
+    st.textContent = "লেখাগুলো আনা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।";
   }
 });
 </script>
