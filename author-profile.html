@@ -35,6 +35,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { getStorage, ref as sref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyAiIKd1wdKTNAp0w1qTZlIM0FeSGg0t0b4",
@@ -49,6 +50,7 @@ const app = initializeApp({
 const auth = getAuth(app);
 const db = getDatabase(app);
 const storage = getStorage(app);
+const syncProfile = httpsCallable(getFunctions(app), "syncMyProfile");
 const statusEl = document.getElementById("ap-status");
 const formEl = document.getElementById("ap-form");
 const msgEl = document.getElementById("ap-msg");
@@ -127,6 +129,13 @@ document.getElementById("ap-save").onclick = async () => {
       photo: photoUrl,
       updated: Date.now()
     });
+    show("প্রোফাইল সংরক্ষিত হয়েছে, লেখার তথ্য হালনাগাদ হচ্ছে...", true);
+    try {
+      await syncProfile({});
+    } catch (err) {
+      show("সংরক্ষিত, তবে লেখক তালিকা হালনাগাদে সমস্যা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।", false);
+      return;
+    }
     show("প্রোফাইল সংরক্ষিত হয়েছে। লেখকের পাতায় যাচ্ছি...", true);
     setTimeout(() => { window.location.href = "/author-login/"; }, 2000);
   } catch (e) {
