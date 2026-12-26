@@ -16,12 +16,35 @@ robots: noindex, nofollow
     <input id="ap-name" type="text" placeholder="যেমন: শামীম নিমু" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
 
     <label style="display:block;margin-top:12px;font-weight:600;">প্রোফাইল ছবি (300x300px, সর্বোচ্চ 20KB)</label>
+    <p style="color:#888;font-size:13px;margin:4px 0;">নতুন ছবি না দিলে আগের ছবি অপরিবর্তিত থাকবে।</p>
     <div id="ap-drop" onclick="document.getElementById('ap-file').click()" style="border:2px dashed #C00000;border-radius:8px;padding:20px;text-align:center;cursor:pointer;color:#555;">ক্লিক করে ছবি বেছে নিন</div>
     <input id="ap-file" type="file" accept="image/*" style="display:none;">
     <img id="ap-preview" style="display:none;width:120px;height:120px;object-fit:cover;border-radius:50%;margin-top:8px;border:2px solid #C00000;">
 
     <label style="display:block;margin-top:12px;font-weight:600;">সংক্ষিপ্ত পরিচিতি (বায়ো)</label>
-    <textarea id="ap-bio" rows="8" placeholder="আপনার সম্পর্কে কিছু লিখুন" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;font-size:15px;"></textarea>
+    <p style="color:#888;font-size:13px;margin:4px 0;">খালি রাখলে আগের বায়ো অপরিবর্তিত থাকবে।</p>
+    <textarea id="ap-bio" rows="6" placeholder="আপনার সম্পর্কে কিছু লিখুন" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;font-size:15px;"></textarea>
+
+    <h3 style="color:#C00000;font-size:17px;margin:22px 0 0;">আরও তথ্য (ঐচ্ছিক)</h3>
+    <p style="color:#888;font-size:13px;margin:4px 0;">যে তথ্য খালি রাখবেন, তার আগের মান থাকবে।</p>
+
+    <label style="display:block;margin-top:12px;font-weight:600;">জন্ম তারিখ</label>
+    <input id="ap-birth" type="text" placeholder="যেমন: ১ জানুয়ারি ১৯৮৩" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
+
+    <label style="display:block;margin-top:12px;font-weight:600;">জন্মস্থান</label>
+    <input id="ap-birthplace" type="text" placeholder="যেমন: গাইবান্ধা" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
+
+    <label style="display:block;margin-top:12px;font-weight:600;">পেশা</label>
+    <input id="ap-profession" type="text" placeholder="যেমন: কবি ও কথাসাহিত্যিক" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
+
+    <label style="display:block;margin-top:12px;font-weight:600;">প্রকাশিত গ্রন্থের সংখ্যা</label>
+    <input id="ap-books" type="text" placeholder="যেমন: ৬টি" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
+
+    <label style="display:block;margin-top:12px;font-weight:600;">যোগাযোগ</label>
+    <input id="ap-contact" type="text" placeholder="যেমন: ইমেইল বা ফোন" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
+
+    <label style="display:block;margin-top:12px;font-weight:600;">অন্যান্য তথ্য</label>
+    <textarea id="ap-other" rows="4" placeholder="পুরস্কার, সম্পর্কিত তথ্য ইত্যাদি" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;font-size:15px;"></textarea>
 
     <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
       <button id="ap-save" style="background:#1f7a3a;color:#fff;border:none;padding:12px 22px;border-radius:8px;font-size:15px;cursor:pointer;">প্রোফাইল সংরক্ষণ</button>
@@ -54,10 +77,22 @@ const syncProfile = httpsCallable(getFunctions(app), "syncMyProfile");
 const statusEl = document.getElementById("ap-status");
 const formEl = document.getElementById("ap-form");
 const msgEl = document.getElementById("ap-msg");
-let currentUser = null;
-let photoUrl = null;
+const $ = (id) => document.getElementById(id);
 const MAX_BYTES = 20 * 1024;
 const W = 300, H = 300;
+
+// ফর্মের আইডি -> Firebase-এর কী
+const EXTRA = [
+  ["ap-birth", "birthDate"],
+  ["ap-birthplace", "birthplace"],
+  ["ap-profession", "profession"],
+  ["ap-books", "bookCount"],
+  ["ap-contact", "contact"],
+  ["ap-other", "other"],
+];
+
+let currentUser = null;
+let newPhoto = null; // শুধু এই সেশনে নতুন আপলোড হওয়া ছবি
 
 function show(text, ok) {
   msgEl.style.color = ok ? "#1f7a3a" : "#C00000";
@@ -78,19 +113,18 @@ onAuthStateChanged(auth, async (user) => {
     return;
   }
   currentUser = user;
-  document.getElementById("ap-name").value = p.name || "";
-  document.getElementById("ap-bio").value = p.bio || "";
+  $("ap-name").value = p.name || "";
+  $("ap-bio").value = p.bio || "";
+  for (const [id, key] of EXTRA) $(id).value = p[key] || "";
   if (p.photo) {
-    photoUrl = p.photo;
-    const img = document.getElementById("ap-preview");
-    img.src = p.photo;
-    img.style.display = "block";
+    $("ap-preview").src = p.photo;
+    $("ap-preview").style.display = "block";
   }
   statusEl.textContent = "স্বাগতম, " + (p.name || user.email) + "।";
   formEl.style.display = "block";
 });
 
-document.getElementById("ap-file").onchange = async (e) => {
+$("ap-file").onchange = async (e) => {
   const file = e.target.files[0];
   if (!file) return;
   if (!file.type.startsWith("image/")) { e.target.value = ""; return show("শুধু ছবির ফাইল দিন।", false); }
@@ -106,29 +140,32 @@ document.getElementById("ap-file").onchange = async (e) => {
   try {
     const r = sref(storage, "profiles/" + currentUser.uid + ".jpg");
     await uploadBytes(r, file, { contentType: file.type });
-    photoUrl = await getDownloadURL(r);
-    const pv = document.getElementById("ap-preview");
-    pv.src = photoUrl;
-    pv.style.display = "block";
+    newPhoto = await getDownloadURL(r);
+    $("ap-preview").src = newPhoto;
+    $("ap-preview").style.display = "block";
     show("ছবি আপলোড হয়েছে। এবার প্রোফাইল সংরক্ষণ করুন।", true);
   } catch (err) {
     show("ছবি আপলোড ব্যর্থ: " + err.message, false);
   }
 };
 
-document.getElementById("ap-save").onclick = async () => {
+$("ap-save").onclick = async () => {
   if (!currentUser) return;
-  const name = document.getElementById("ap-name").value.trim();
-  const bio = document.getElementById("ap-bio").value.trim();
+  const name = $("ap-name").value.trim();
   if (!name) return show("লেখকের নাম লিখুন।", false);
-  if (!photoUrl) return show("প্রোফাইল ছবি আপলোড করুন।", false);
+
+  // শুধু যেসব ফিল্ডে মান আছে, সেগুলোই পাঠানো হবে; খালি ফিল্ড আগের মান অক্ষত রাখবে
+  const updates = { name, updated: Date.now() };
+  const bio = $("ap-bio").value.trim();
+  if (bio) updates.bio = bio;
+  if (newPhoto) updates.photo = newPhoto;
+  for (const [id, key] of EXTRA) {
+    const v = $(id).value.trim();
+    if (v) updates[key] = v;
+  }
+
   try {
-    await update(ref(db, "authors/" + currentUser.uid), {
-      name: name,
-      bio: bio,
-      photo: photoUrl,
-      updated: Date.now()
-    });
+    await update(ref(db, "authors/" + currentUser.uid), updates);
     show("প্রোফাইল সংরক্ষিত হয়েছে, লেখার তথ্য হালনাগাদ হচ্ছে...", true);
     try {
       await syncProfile({});
