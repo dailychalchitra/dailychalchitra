@@ -1,0 +1,144 @@
+---
+layout: default
+title: লেখা সম্পাদনা
+permalink: /author-edit/
+sitemap: false
+robots: noindex, nofollow
+---
+
+<div style="max-width:720px;margin:30px auto;padding:20px;background:#fff;border:1px solid #eee;border-radius:10px;">
+  <a href="/author-dashboard/" style="display:inline-block;margin-bottom:10px;color:#C00000;text-decoration:none;font-weight:600;">← আমার লেখায় ফিরুন</a>
+  <h2 style="color:#C00000;margin:0 0 6px;">লেখা সম্পাদনা</h2>
+  <p id="ae-status" style="color:#555;font-size:14px;">লোড হচ্ছে...</p>
+
+  <div id="ae-form" style="display:none;">
+    <label style="display:block;margin-top:12px;font-weight:600;">শিরোনাম</label>
+    <input id="ae-title" type="text" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
+
+    <label style="display:block;margin-top:12px;font-weight:600;">বিভাগ</label>
+    <input id="ae-cat" type="text" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
+
+    <label style="display:block;margin-top:12px;font-weight:600;">প্রচ্ছদ ছবি (1200x675px, সর্বোচ্চ 20KB) - বদলাতে চাইলে নতুন ছবি দিন</label>
+    <img id="ae-preview" style="display:none;max-width:100%;margin-top:8px;border-radius:6px;">
+    <input id="ae-file" type="file" accept="image/*" style="margin-top:8px;">
+
+    <label style="display:block;margin-top:12px;font-weight:600;">লেখা</label>
+    <textarea id="ae-body" rows="18" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;font-size:16px;"></textarea>
+
+    <label style="display:block;margin-top:12px;font-weight:600;">রচনাকাল (ঐচ্ছিক)</label>
+    <input id="ae-composed" type="text" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
+
+    <p style="color:#888;font-size:13px;margin-top:10px;">লিংক (URL) অপরিবর্তিত থাকবে, তাই শেয়ার করা লিংক ভাঙবে না।</p>
+
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <button id="ae-save" style="background:#1f7a3a;color:#fff;border:none;padding:12px 22px;border-radius:8px;font-size:15px;cursor:pointer;">সংরক্ষণ করুন</button>
+      <span id="ae-msg" style="font-size:14px;"></span>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
+import { getStorage, ref as sref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyAiIKd1wdKTNAp0w1qTZlIM0FeSGg0t0b4",
+  authDomain: "daily-chalchitra-60994.firebaseapp.com",
+  databaseURL: "https://daily-chalchitra-60994-default-rtdb.firebaseio.com",
+  projectId: "daily-chalchitra-60994",
+  storageBucket: "daily-chalchitra-60994.firebasestorage.app",
+  messagingSenderId: "792541060086",
+  appId: "1:792541060086:web:078fe75f16940c5d0005d7"
+}, "author-app");
+
+const auth = getAuth(app);
+const fns = getFunctions(app);
+const storage = getStorage(app);
+const getMyPost = httpsCallable(fns, "getMyPost");
+const updateMyPost = httpsCallable(fns, "updateMyPost");
+const $ = (id) => document.getElementById(id);
+const id = new URLSearchParams(location.search).get("id");
+let currentUser = null;
+let curImage = "";
+let newImage = "";
+
+function show(text, ok) {
+  $("ae-msg").style.color = ok ? "#1f7a3a" : "#C00000";
+  $("ae-msg").style.fontWeight = "600";
+  $("ae-msg").textContent = text;
+}
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user || !user.emailVerified) {
+    $("ae-status").innerHTML = 'প্রথমে <a href="/author-login/">সাইন ইন করুন</a>।';
+    return;
+  }
+  currentUser = user;
+  if (!id) { $("ae-status").textContent = "কোনো লেখা নির্বাচন করা হয়নি।"; return; }
+  try {
+    const d = (await getMyPost({ id })).data;
+    $("ae-title").value = d.title;
+    $("ae-cat").value = d.category;
+    $("ae-composed").value = d.composed;
+    $("ae-body").value = d.body;
+    if (d.image) {
+      curImage = d.image;
+      $("ae-preview").src = d.image;
+      $("ae-preview").style.display = "block";
+    }
+    $("ae-status").textContent = "";
+    $("ae-form").style.display = "block";
+  } catch (e) {
+    $("ae-status").textContent = "ত্রুটি: " + e.message;
+  }
+});
+
+$("ae-file").onchange = async (e) => {
+  const file = e.target.files[0];
+  newImage = "";
+  if (!file) return;
+  if (!file.type.startsWith("image/")) { e.target.value = ""; return show("শুধু ছবির ফাইল দিন।", false); }
+  if (file.size > 20 * 1024) { e.target.value = ""; return show("ছবির আকার সর্বোচ্চ ২০KB হতে হবে।", false); }
+  const img = new Image();
+  img.src = URL.createObjectURL(file);
+  try { await img.decode(); } catch (err) { e.target.value = ""; return show("ছবিটি পড়া যাচ্ছে না।", false); }
+  if (img.naturalWidth !== 1200 || img.naturalHeight !== 675) {
+    e.target.value = "";
+    return show("ছবির সাইজ হতে হবে 1200×675px।", false);
+  }
+  show("ছবি আপলোড হচ্ছে...", true);
+  try {
+    const r = sref(storage, "covers/" + currentUser.uid + "-" + Date.now() + ".jpg");
+    await uploadBytes(r, file);
+    newImage = await getDownloadURL(r);
+    $("ae-preview").src = newImage;
+    $("ae-preview").style.display = "block";
+    show("ছবি আপলোড হয়েছে। এবার সংরক্ষণ করুন।", true);
+  } catch (err) {
+    show("ছবি আপলোড ব্যর্থ: " + err.message, false);
+  }
+};
+
+$("ae-save").onclick = async () => {
+  const title = $("ae-title").value.trim();
+  const body = $("ae-body").value.trim();
+  if (!title || !body) return show("শিরোনাম ও লেখা দুটোই লিখুন।", false);
+  show("সংরক্ষণ হচ্ছে...", true);
+  try {
+    const res = await updateMyPost({
+      id,
+      title,
+      category: $("ae-cat").value.trim(),
+      composed: $("ae-composed").value.trim(),
+      body,
+      image: newImage || curImage,
+    });
+    $("ae-msg").style.color = "#1f7a3a";
+    $("ae-msg").innerHTML = 'সংরক্ষিত হয়েছে। <a href="' + res.data.url + '" target="_blank">লেখাটি দেখুন</a>';
+  } catch (e) {
+    show("ত্রুটি: " + e.message, false);
+  }
+};
+</script>
