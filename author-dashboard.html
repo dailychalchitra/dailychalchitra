@@ -1,0 +1,62 @@
+---
+layout: default
+title: আমার লেখা
+permalink: /author-dashboard/
+sitemap: false
+robots: noindex, nofollow
+---
+
+<div style="max-width:720px;margin:30px auto;padding:20px;background:#fff;border:1px solid #eee;border-radius:10px;">
+  <a href="/author-login/" style="display:inline-block;margin-bottom:10px;color:#C00000;text-decoration:none;font-weight:600;">← লেখকের পাতায় ফিরুন</a>
+  <h2 style="color:#C00000;margin:0 0 6px;">আমার লেখাগুলো</h2>
+  <p id="ad-status" style="color:#555;font-size:14px;">লোড হচ্ছে...</p>
+  <div id="ad-list"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyAiIKd1wdKTNAp0w1qTZlIM0FeSGg0t0b4",
+  authDomain: "daily-chalchitra-60994.firebaseapp.com",
+  databaseURL: "https://daily-chalchitra-60994-default-rtdb.firebaseio.com",
+  projectId: "daily-chalchitra-60994",
+  storageBucket: "daily-chalchitra-60994.firebasestorage.app",
+  messagingSenderId: "792541060086",
+  appId: "1:792541060086:web:078fe75f16940c5d0005d7"
+}, "author-app");
+
+const auth = getAuth(app);
+const listMyPosts = httpsCallable(getFunctions(app), "listMyPosts");
+const st = document.getElementById("ad-status");
+const list = document.getElementById("ad-list");
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user || !user.emailVerified) {
+    st.innerHTML = 'প্রথমে <a href="/author-login/">সাইন ইন করুন</a>।';
+    return;
+  }
+  try {
+    const res = await listMyPosts({});
+    const posts = res.data.posts;
+    if (!posts.length) { st.textContent = "আপনার কোনো লেখা নেই।"; return; }
+    st.textContent = "";
+    posts.forEach((p) => {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eee;";
+      const t = document.createElement("span");
+      t.textContent = p.title;
+      const a = document.createElement("a");
+      a.href = "/author-edit/?id=" + encodeURIComponent(p.id);
+      a.textContent = "সম্পাদনা";
+      a.style.cssText = "background:#1f7a3a;color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none;white-space:nowrap;";
+      row.append(t, a);
+      list.append(row);
+    });
+  } catch (e) {
+    st.textContent = "ত্রুটি: " + e.message;
+  }
+});
+</script>
