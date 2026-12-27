@@ -216,7 +216,7 @@ document.getElementById('dc-submit-form').addEventListener('submit', function (e
 
             <a href="{{ main_post.url | relative_url }}" class="dc-pa-feature">
                 {% if main_post.image %}
-                <img src="{{ main_post.image | relative_url }}" alt="{{ main_post.title }}">
+                <img src="{{ main_post.image | relative_url }}" alt="{{ main_post.title }}" fetchpriority="high" loading="eager">
                 {% else %}
                 <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ main_post.title }}">
                 {% endif %}
