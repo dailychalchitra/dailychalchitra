@@ -13,9 +13,9 @@
         <div class="dc-pa-hero-main">
             <a href="{{ post.url | relative_url }}" class="dc-pa-hero-overlay-link">
                 {% if post.image %}
-                <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy">
+                <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
                 {% else %}
-                <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}" loading="lazy">
+                <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}">
                 {% endif %}
                 <div class="dc-pa-hero-overlay-cap">
                     <span class="dc-pa-hero-overlay-cat">{{ post.category_bn.first | default: post.category_bn | default: post.categories.first }} •</span>
@@ -43,9 +43,9 @@
                             <a href="{{ hp.url | relative_url }}" class="dc-cat-2col-item">
                                 <span class="dc-cat-2col-thumb">
                                     {% if hp.image %}
-                                    <img src="{{ hp.image | relative_url }}" alt="{{ hp.title }}" loading="lazy">
+                                    <img src="{{ hp.image | relative_url }}" alt="{{ hp.title }}">
                                     {% else %}
-                                    <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ hp.title }}" loading="lazy">
+                                    <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ hp.title }}">
                                     {% endif %}
                                 </span>
                                 <span class="dc-cat-2col-title">{{ hp.title }}</span>
@@ -71,9 +71,9 @@
                         <li class="dc-cat-list-item">
                             <a href="{{ post.url | relative_url }}" class="dc-cat-thumb">
                                 {% if post.image %}
-                                <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy">
+                                <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
                                 {% else %}
-                                <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}" loading="lazy">
+                                <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}">
                                 {% endif %}
                             </a>
                             <a href="{{ post.url | relative_url }}" class="dc-cat-list-title">{{ post.title }}</a>
@@ -103,9 +103,9 @@
                         <li class="dc-cat-list-item">
                             <a href="{{ post.url | relative_url }}" class="dc-cat-thumb">
                                 {% if post.image %}
-                                <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy">
+                                <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
                                 {% else %}
-                                <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}" loading="lazy">
+                                <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}">
                                 {% endif %}
                             </a>
                             <a href="{{ post.url | relative_url }}" class="dc-cat-list-title">{{ post.title }}</a>
@@ -144,9 +144,9 @@
                         {% for cp in hcat_posts %}
                         <a href="{{ cp.url | relative_url }}" class="dc-pa-hero-cat-scroll-item">
                             {% if cp.image %}
-                            <img src="{{ cp.image | relative_url }}" alt="{{ cp.title }}" loading="lazy">
+                            <img src="{{ cp.image | relative_url }}" alt="{{ cp.title }}">
                             {% else %}
-                            <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ cp.title }}" loading="lazy">
+                            <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ cp.title }}">
                             {% endif %}
                             <div class="dc-pa-hero-cat-text">
                                 <span class="dc-pa-hero-cat-title" style="color:{{ hcolor }};">{{ cp.title }}</span>
@@ -218,7 +218,7 @@ document.getElementById('dc-submit-form').addEventListener('submit', function (e
                 {% if main_post.image %}
                 <img src="{{ main_post.image | relative_url }}" alt="{{ main_post.title }}" fetchpriority="high" loading="eager">
                 {% else %}
-                <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ main_post.title }}" loading="lazy">
+                <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ main_post.title }}">
                 {% endif %}
                 <div class="dc-pa-feature-overlay">
                     <span class="dc-pa-feature-cat" style="color:{{ gcolor }};">{{ group.name }} •</span>
@@ -233,9 +233,9 @@ document.getElementById('dc-submit-form').addEventListener('submit', function (e
                 {% for post in mini_posts %}
                 <a href="{{ post.url | relative_url }}" class="dc-pa-mini-item">
                     {% if post.image %}
-                    <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy">
+                    <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
                     {% else %}
-                    <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}" loading="lazy">
+                    <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}">
                     {% endif %}
                     <h4>{{ post.title }}</h4>
                     <p class="dc-pa-mini-excerpt">{{ post.excerpt | strip_html | truncatewords: 12 }}</p>
@@ -251,9 +251,9 @@ document.getElementById('dc-submit-form').addEventListener('submit', function (e
                 <a href="{{ post.url | relative_url }}" class="dc-cat-scroll-item">
                     <span class="dc-cat-scroll-thumb">
                         {% if post.image %}
-                        <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy">
+                        <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
                         {% else %}
-                        <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}" loading="lazy">
+                        <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}">
                         {% endif %}
                     </span>
                     <span class="dc-cat-scroll-title">{{ post.title }}</span>
@@ -348,9 +348,9 @@ document.getElementById('dc-submit-form').addEventListener('submit', function (e
             {% for post in dc_photo_posts limit: 12 %}
             <a href="{{ post.url | relative_url }}" class="dc-photo-item" title="{{ post.title }}">
                 {% if post.image %}
-                <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy">
+                <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
                 {% else %}
-                <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}" loading="lazy">
+                <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}">
                 {% endif %}
             </a>
             {% else %}
@@ -479,9 +479,9 @@ document.getElementById('dc-submit-form').addEventListener('submit', function (e
                 {% if main_post %}
                 <a href="{{ main_post.url | relative_url }}" class="dc-cat-main-img">
                     {% if main_post.image %}
-                    <img src="{{ main_post.image | relative_url }}" alt="{{ main_post.title }}" loading="lazy">
+                    <img src="{{ main_post.image | relative_url }}" alt="{{ main_post.title }}">
                     {% else %}
-                    <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ main_post.title }}" loading="lazy">
+                    <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ main_post.title }}">
                     {% endif %}
                 </a>
                 <h4 class="dc-cat-main-title"><a href="{{ main_post.url | relative_url }}">{{ main_post.title }}</a></h4>
@@ -495,9 +495,9 @@ document.getElementById('dc-submit-form').addEventListener('submit', function (e
                     <a href="{{ post.url | relative_url }}" class="dc-cat-2col-item">
                         <span class="dc-cat-2col-thumb">
                             {% if post.image %}
-                            <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy">
+                            <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
                             {% else %}
-                            <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}" loading="lazy">
+                            <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}">
                             {% endif %}
                         </span>
                         <span class="dc-cat-2col-title">{{ post.title }}</span>
@@ -521,9 +521,9 @@ document.getElementById('dc-submit-form').addEventListener('submit', function (e
                     <a href="{{ post.url | relative_url }}" class="dc-cat-scroll-item">
                         <span class="dc-cat-scroll-thumb">
                             {% if post.image %}
-                            <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy">
+                            <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
                             {% else %}
-                            <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}" loading="lazy">
+                            <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}">
                             {% endif %}
                         </span>
                         <span class="dc-cat-scroll-title">{{ post.title }}</span>
@@ -722,9 +722,9 @@ document.getElementById('dc-submit-form').addEventListener('submit', function (e
                 {% if main_post %}
                 <a href="{{ main_post.url | relative_url }}" class="dc-cat-main-img">
                     {% if main_post.image %}
-                    <img src="{{ main_post.image | relative_url }}" alt="{{ main_post.title }}" loading="lazy">
+                    <img src="{{ main_post.image | relative_url }}" alt="{{ main_post.title }}">
                     {% else %}
-                    <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ main_post.title }}" loading="lazy">
+                    <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ main_post.title }}">
                     {% endif %}
                 </a>
                 <h4 class="dc-cat-main-title"><a href="{{ main_post.url | relative_url }}">{{ main_post.title }}</a></h4>
@@ -738,9 +738,9 @@ document.getElementById('dc-submit-form').addEventListener('submit', function (e
                     <a href="{{ post.url | relative_url }}" class="dc-cat-2col-item">
                         <span class="dc-cat-2col-thumb">
                             {% if post.image %}
-                            <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy">
+                            <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
                             {% else %}
-                            <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}" loading="lazy">
+                            <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}">
                             {% endif %}
                         </span>
                         <span class="dc-cat-2col-title">{{ post.title }}</span>
@@ -754,9 +754,9 @@ document.getElementById('dc-submit-form').addEventListener('submit', function (e
                     <a href="{{ post.url | relative_url }}" class="dc-cat-scroll-item">
                         <span class="dc-cat-scroll-thumb">
                             {% if post.image %}
-                            <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy">
+                            <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
                             {% else %}
-                            <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}" loading="lazy">
+                            <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}">
                             {% endif %}
                         </span>
                         <span class="dc-cat-scroll-title">{{ post.title }}</span>
@@ -769,9 +769,9 @@ document.getElementById('dc-submit-form').addEventListener('submit', function (e
                 {% if main_post %}
                 <a href="{{ main_post.url | relative_url }}" class="dc-cat-main-img">
                     {% if main_post.image %}
-                    <img src="{{ main_post.image | relative_url }}" alt="{{ main_post.title }}" loading="lazy">
+                    <img src="{{ main_post.image | relative_url }}" alt="{{ main_post.title }}">
                     {% else %}
-                    <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ main_post.title }}" loading="lazy">
+                    <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ main_post.title }}">
                     {% endif %}
                 </a>
                 <h4 class="dc-cat-main-title"><a href="{{ main_post.url | relative_url }}">{{ main_post.title }}</a></h4>
@@ -785,9 +785,9 @@ document.getElementById('dc-submit-form').addEventListener('submit', function (e
                     <a href="{{ post.url | relative_url }}" class="dc-cat-2col-item">
                         <span class="dc-cat-2col-thumb">
                             {% if post.image %}
-                            <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy">
+                            <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
                             {% else %}
-                            <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}" loading="lazy">
+                            <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}">
                             {% endif %}
                         </span>
                         <span class="dc-cat-2col-title">{{ post.title }}</span>
@@ -801,9 +801,9 @@ document.getElementById('dc-submit-form').addEventListener('submit', function (e
                     <a href="{{ post.url | relative_url }}" class="dc-cat-scroll-item">
                         <span class="dc-cat-scroll-thumb">
                             {% if post.image %}
-                            <img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy">
+                            <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
                             {% else %}
-                            <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}" loading="lazy">
+                            <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ post.title }}">
                             {% endif %}
                         </span>
                         <span class="dc-cat-scroll-title">{{ post.title }}</span>
