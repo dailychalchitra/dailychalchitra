@@ -43,7 +43,7 @@
                             <a href="{{ hp.url | relative_url }}" class="dc-cat-2col-item">
                                 <span class="dc-cat-2col-thumb">
                                     {% if hp.image %}
-                                    <img src="{{ hp.image | relative_url }}" alt="{{ hp.title }}">
+                                    <img src="{{ hp.image | relative_url }}" alt="{{ hp.title }}"{% if forloop.first %} fetchpriority="high" loading="eager"{% else %} loading="lazy"{% endif %}>
                                     {% else %}
                                     <img src="https://i.postimg.cc/3w757F6N/Daily-Chalchitra.png" alt="{{ hp.title }}">
                                     {% endif %}
