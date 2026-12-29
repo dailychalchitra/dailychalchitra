@@ -172,7 +172,7 @@ $("ap-save").onclick = async () => {
     try {
       await syncProfile({});
     } catch (err) {
-      show("সংরক্ষণ ত্রুটি: " + (e.code || "") + " " + (e.message || e), false); console.error("syncProfile error:", e);
+      show("সংরক্ষণ ত্রুটি: " + (err.code || "") + " " + (err.message || err), false); console.error("syncProfile error:", err);
       return;
     }
     show("প্রোফাইল সংরক্ষিত হয়েছে। লেখকের পাতায় যাচ্ছি...", true);
