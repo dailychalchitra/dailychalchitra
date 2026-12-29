@@ -49,6 +49,7 @@ robots: noindex, nofollow
     <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
       <button id="ap-save" style="background:#1f7a3a;color:#fff;border:none;padding:12px 22px;border-radius:8px;font-size:15px;cursor:pointer;">প্রোফাইল সংরক্ষণ</button>
       <span id="ap-msg" style="align-self:center;font-size:14px;color:#333;"></span>
+      <div style="margin-top:14px;padding:12px;border:1px dashed #C00000;border-radius:8px;"><button type="button" id="ap-test" style="background:#444;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-size:14px;cursor:pointer;">পরীক্ষা: প্রোফাইল ডেটা দেখুন</button><pre id="ap-test-out" style="white-space:pre-wrap;word-break:break-all;font-size:12px;margin-top:10px;"></pre></div>
     </div>
   </div>
 </div>
@@ -77,6 +78,18 @@ const syncProfile = httpsCallable(getFunctions(app), "syncMyProfile");
 const statusEl = document.getElementById("ap-status");
 const formEl = document.getElementById("ap-form");
 const msgEl = document.getElementById("ap-msg");
+const testBtn = document.getElementById("ap-test");
+testBtn.addEventListener("click", async () => {
+  const out = document.getElementById("ap-test-out");
+  out.textContent = "লোড হচ্ছে...";
+  try {
+    const call = httpsCallable(getFunctions(app), "getMyProfile");
+    const r = await call();
+    out.textContent = JSON.stringify(r.data, null, 2);
+  } catch (e) {
+    out.textContent = "ত্রুটি: " + (e.message || e);
+  }
+});
 const $ = (id) => document.getElementById(id);
 const MAX_BYTES = 20 * 1024;
 const W = 300, H = 300;
