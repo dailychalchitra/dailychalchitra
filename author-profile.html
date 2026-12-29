@@ -119,10 +119,12 @@ onAuthStateChanged(auth, async (user) => {
     formEl.style.display = "none";
     return;
   }
-  const snap = await get(ref(db, "authors/" + user.uid));
-  const p = snap.val();
-  if (!p) {
-    statusEl.textContent = "আগে লেখক হিসেবে সাইন ইন করুন।";
+  let p;
+  try {
+    const getProfile = httpsCallable(getFunctions(app), "getMyProfile");
+    p = (await getProfile()).data;
+  } catch (err) {
+    statusEl.textContent = err.message || "আগে লেখক হিসেবে সাইন ইন করুন।";
     return;
   }
   currentUser = user;
