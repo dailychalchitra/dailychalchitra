@@ -172,7 +172,7 @@ $("ap-save").onclick = async () => {
     try {
       await syncProfile({});
     } catch (err) {
-      show("সংরক্ষিত, তবে লেখক তালিকা হালনাগাদে সমস্যা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।", false);
+      show("সংরক্ষণ ত্রুটি: " + (e.code || "") + " " + (e.message || e), false); console.error("syncProfile error:", e);
       return;
     }
     show("প্রোফাইল সংরক্ষিত হয়েছে। লেখকের পাতায় যাচ্ছি...", true);
