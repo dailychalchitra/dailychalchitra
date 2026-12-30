@@ -83,7 +83,7 @@ document.getElementById("ap-mig").addEventListener("click", async () => {
   out.textContent = "চলছে...";
   try {
     const f = httpsCallable(getFunctions(app), "adminMigratePosts");
-    out.textContent = JSON.stringify((await f({ dryRun: true })).data, null, 2);
+    out.textContent = JSON.stringify((await f({ dryRun: false })).data, null, 2);
   } catch (e) { out.textContent = "ত্রুটি: " + (e.message || e); }
 });
 const $ = (id) => document.getElementById(id);
