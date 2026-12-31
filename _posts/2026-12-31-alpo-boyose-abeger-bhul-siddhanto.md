@@ -57,4 +57,4 @@ redirect_from:
 প্রতিষ্ঠাতা নির্বাহী পরিচালক ও সাধারণ সম্পাদক<br>
 বিনয়বাঁশী শিল্পীগোষ্ঠী<br>
 বোয়ালখালী, চট্টগ্রাম।</p>
-<p style="font-size: 0.8em; color: #888; text-align: left; font-style: italic; margin-top: 2px;">রচনাকাল: ৩১-১২-২০২৬ইং</p>
+<p style="font-size: 0.8em; color: #888; text-align: left; font-style: italic; margin-top: 2px;">রচনাকাল: ৩০-১২-২০২৬ইং</p>
